@@ -38,16 +38,6 @@ function useLockBodyScroll(isLocked: boolean) {
     }, [isLocked]);
 }
 
-function useKeyPress(targetKey: string, handler: () => void) {
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === targetKey) handler();
-        };
-        window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [targetKey, handler]);
-}
-
 /* ==============================================================================
    4. AMBIENT UI COMPONENTS
    ============================================================================== */
@@ -84,7 +74,8 @@ const DraggableInfiniteMarquee = ({ setSelectedProject }: { setSelectedProject: 
     const [isHovered, setIsHovered] = useState(false);
     const [isDragging, setIsDragging] = useState(false);
 
-    useAnimationFrame((t, delta) => {
+    // Using '_' for the first parameter bypasses TS unused variable error
+    useAnimationFrame((_, delta) => {
         if (isHovered || isDragging) return;
         const moveBy = -0.7 * (delta / 16);
         let newX = x.get() + moveBy;
@@ -250,7 +241,6 @@ const SearchModal = ({
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    // Mobile friendly padding and positioning
                     className="fixed inset-0 z-[60] flex items-start justify-center pt-[8vh] md:pt-[15vh] px-4 pb-4 bg-black/60 backdrop-blur-md overflow-hidden"
                     onClick={onClose}
                 >
@@ -447,7 +437,6 @@ export default function Gallery() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        // Added larger padding on mobile to float the modal
                         className="fixed inset-0 z-50 flex items-center justify-center p-5 md:p-8 bg-black/60 backdrop-blur-md"
                         onClick={() => setSelectedProject(null)}
                     >
@@ -456,7 +445,6 @@ export default function Gallery() {
                             initial="hidden"
                             animate="visible"
                             exit="exit"
-                            // Mobile modal rounded corners and overflow fixes
                             className="relative w-full max-w-5xl max-h-[90vh] bg-[#0a0a0a] rounded-[24px] md:rounded-[2rem] overflow-hidden flex flex-col md:flex-row shadow-[0_30px_100px_rgba(0,0,0,0.9)]"
                             onClick={(e) => e.stopPropagation()}
                         >
@@ -491,7 +479,6 @@ export default function Gallery() {
                                     </button>
                                 </div>
 
-                                {/* Custom scrollbar hiding class applied here */}
                                 <div className="p-6 md:p-10 flex-1 flex flex-col overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
 
                                     <div>
