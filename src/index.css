@@ -1,0 +1,14 @@
+/* Bagong import style para sa Tailwind V4 */
+@import "tailwindcss";
+
+/* Hide scrollbar pero pwede pa rin mag-scroll */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
